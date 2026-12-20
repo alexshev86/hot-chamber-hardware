@@ -17,6 +17,10 @@ Adventurer 5X (AD5X) on Kiln OS.
   - `PT1000_AD5X.STL`
 - Read [`wiring.md`](wiring.md) once before touching the wiring.
 
+A finished build looks like this:
+
+![Assembled hot chamber](img/assembled_overview.jpg)
+
 ## 1. Print the parts
 
 1. Print `Heater_part1_AD5X.STL` and `Heater_part2_AD5X.STL` — the heater mount.
@@ -27,17 +31,22 @@ Adventurer 5X (AD5X) on Kiln OS.
 
 ## 2. Mount the heater element
 
-1. Fit the heater element into `Heater_part1` and secure it with
+1. The heater is a **PTC heating element, 24 V, 70 W**
+   ([photo](img/heater_ptc_24v_70w.png)).
+2. Fit the heater element into `Heater_part1` and secure it with
    `Heater_part2`.
-2. Route the element's power leads away from moving parts and sharp edges.
-3. Do not connect power yet.
+3. Route the element's power leads away from moving parts and sharp edges.
+4. Do not connect power yet.
 
 ## 3. Mount the sensors
 
-1. Mount the **PT1000** in `PT1000_AD5X.STL`. It measures the **air
-   temperature** in the chamber and is the heater's feedback sensor.
-2. Mount the **NTC 3950** so it measures the **heater element's own
-   temperature**. The cooling fan uses it.
+1. Mount the **PT1000 RTD (2-pin)** ([photo](img/pt1000_2pin.png)) in
+   `PT1000_AD5X.STL`. It measures the **air temperature** in the chamber and is
+   the heater's feedback sensor.
+   See the installed sensor: [photo](img/pt1000_installed.jpg).
+2. Mount the **ATC Semitec 104GT-2 (104NT-4-R025H42G) thermistor in a sleeve,
+   or an equivalent NTC 3950** ([photo](img/ntc_104gt2_sleeve.png)) so it
+   measures the **heater element's own temperature**. The cooling fan uses it.
 3. Keep the PT1000 away from the element itself, so it reads the chamber air,
    not the heater.
 
@@ -50,8 +59,10 @@ Adventurer 5X (AD5X) on Kiln OS.
 
 ## 5. Mount the EBB42
 
-1. Fix the EBB42 (STM32G0B1) in place.
-2. Wire it as in [`wiring.md`](wiring.md).
+1. Fix the EBB42 (STM32G0B1) in place
+   ([photo 1](img/ebb42_1.jpg), [photo 2](img/ebb42_2.jpg)).
+2. Wire it as in [`wiring.md`](wiring.md). Power comes from the AD5X DC 24 V
+   header — see [power photo](img/ebb42_power.jpg).
 3. Connect the EBB42 to the AD5X **J28 USB** port. The EBB42 runs the **USB**
    firmware (not CAN).
 

@@ -7,9 +7,17 @@ the hot-chamber plugin.
 
 A second MCU, a **BigTreeTech EBB42 (STM32G0B1)**, is required.
 
-- **Connection:** the EBB42 is connected to the **J28 USB** port of the AD5X
-  (see the Kiln OS pinout:
-  <https://github.com/kilnos-labs/kiln-os/blob/main/docs/pinout-ad5x.md>).
+- **Data connection:** the EBB42 is connected to the **J28 USB** port of the
+  AD5X. J28 is a **JST PH 2.0 mm, 5-pin** connector. **It is not fitted on the
+  AD5X main board from the factory** — it has to be soldered on.
+  (See the Kiln OS pinout:
+  <https://github.com/kilnos-labs/kiln-os/blob/main/docs/pinout-ad5x.md>.)
+- **Power connection:** the EBB42 is powered from one of the **DC 24 V**
+  connectors on the AD5X main board. That connector is a **JST VH 3.96 mm**
+  header (socket + plug). **It is not fitted on the AD5X main board from the
+  factory** — it has to be soldered on. The matching power plug on the EBB42
+  side is **included with the board**.
+  See the power photo: [`docs/img/ebb42_power.jpg`](img/ebb42_power.jpg).
 - **Firmware:** the EBB42 runs the **USB** firmware (communication over USB,
   **not CAN**).
 - **More about the board:** <https://github.com/bigtreetech/EBB>
@@ -31,13 +39,17 @@ Klipper merges the sections and prints a warning — this is not an error.
 
 ### Chamber heater — `EBB42:PB13`
 
+- Heater used: **PTC heating element, 24 V, 70 W**
+  ([photo](img/heater_ptc_24v_70w.png)).
 - The heater element's power switching is driven from `PB13`.
-- Size the power wiring and switching device for the heater's current.
+- At 24 V, 70 W is about 2.9 A — size the power wiring and the switching
+  device (MOSFET/relay) for that current with margin.
 - The heater is controlled by the **air temperature** (PT1000), not by the
   element temperature.
 
 ### Air temperature sensor — PT1000 via the on-board MAX31865 on `EBB42:PA4`
 
+- Sensor used: **PT1000 RTD, 2-pin** ([photo](img/pt1000_2pin.png)).
 - The EBB42 has a **MAX31865** on the board itself, so no separate RTD module
   is needed: connect the PT1000 directly to the board.
 - The PT1000 is read in **2-wire** mode.
@@ -61,6 +73,8 @@ Klipper merges the sections and prints a warning — this is not an error.
 
 ### Cooling fan — `EBB42:PA0`
 
+- Fan used: **75 × 75 × 30 mm, 24 V DC, 2-pin**
+  ([photo](img/fan_75x75x30_24v_2pin.png)).
 - The fan is driven from `PA0`.
 - It turns on when the element is hotter than `target_temp` (40 °C by default)
   and off when it cools below it.
@@ -75,10 +89,33 @@ Klipper merges the sections and prints a warning — this is not an error.
   target_temp: 40
   ```
 
-### Fan sensor — NTC 3950 on `EBB42:PA3`
+### Fan sensor — thermistor on `EBB42:PA3`
 
-- The NTC 3950 measures the **heater element's own temperature** and drives the
-  cooling fan.
+- Sensor used: **ATC Semitec 104GT-2 (104NT-4-R025H42G) in a sleeve, or an
+  equivalent NTC 3950** ([photo](img/ntc_104gt2_sleeve.png)).
+- It measures the **heater element's own temperature** and drives the cooling
+  fan.
+- The shipped `plugin.cfg` uses `sensor_type: Generic 3950`. This is kept
+  deliberately: for this build the `Generic 3950` curve tracks the element
+  temperature closely enough for the fan's `target_temp` switching, and it is
+  the safer default for generic NTC 3950 replacements.
+
+  ```
+  [temperature_fan heater_cooling_fan]
+  sensor_type: Generic 3950
+  sensor_pin: EBB42:PA3
+  ```
+
+  If you use the exact **ATC Semitec 104GT-2** thermistor and want the most
+  accurate curve, you can switch to its dedicated Klipper sensor type:
+
+  ```
+  [temperature_fan heater_cooling_fan]
+  sensor_type: ATC Semitec 104GT-2
+  ```
+
+  Both work for the cooling fan: it only switches on/off around `target_temp`,
+  so a small reading difference is not critical.
 
 ## After wiring
 

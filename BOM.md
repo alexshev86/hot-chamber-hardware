@@ -8,10 +8,10 @@ Adventurer 5X (AD5X) on Kiln OS.
 | # | Part | Qty | Notes |
 |---|---|---|---|
 | 1 | BigTreeTech EBB42 (STM32G0B1) | 1 | Second MCU; USB firmware (not CAN). Carries the on-board MAX31865 |
-| 2 | PT1000 RTD temperature sensor | 1 | Air temperature in the chamber |
-| 3 | NTC 3950 thermistor | 1 | Heater element temperature (for the fan) |
-| 4 | Chamber heater element | 1 | Driven from `EBB42:PB13` |
-| 5 | Cooling fan (24 V) | 1 | Protects the heater element; `EBB42:PA0` |
+| 2 | PT1000 RTD temperature sensor, 2-pin | 1 | Air temperature in the chamber. See [`docs/img/pt1000_2pin.png`](docs/img/pt1000_2pin.png) |
+| 3 | Thermistor ATC Semitec 104GT-2 (104NT-4-R025H42G) in a sleeve, or equivalent | 1 | Heater element temperature (for the fan). See [`docs/img/ntc_104gt2_sleeve.png`](docs/img/ntc_104gt2_sleeve.png) |
+| 4 | PTC heating element, 24 V, 70 W | 1 | Driven from `EBB42:PB13`. See [`docs/img/heater_ptc_24v_70w.png`](docs/img/heater_ptc_24v_70w.png) |
+| 5 | Cooling fan, 75 × 75 × 30 mm, 24 V DC, 2-pin | 1 | Protects the heater element; `EBB42:PA0`. See [`docs/img/fan_75x75x30_24v_2pin.png`](docs/img/fan_75x75x30_24v_2pin.png) |
 | 6 | USB cable to J28 | 1 | EBB42 to the AD5X J28 USB port |
 | 7 | Power wiring, ferrules, connectors | — | Sized for the heater current |
 

@@ -22,6 +22,7 @@ files, so the 3D models and hardware documentation are kept here instead.
 | `3d models/sld/` | SolidWorks source files (`.SLDPRT`) |
 | `docs/assembly.md` | How to assemble the heated chamber |
 | `docs/wiring.md` | How to wire the EBB42 to the AD5X |
+| `docs/img/` | Photos of the parts |
 | `BOM.md` | Bill of materials |
 
 ## 3D models
