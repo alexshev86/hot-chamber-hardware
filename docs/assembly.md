@@ -19,7 +19,8 @@ Adventurer 5X (AD5X) on Kiln OS.
 
 A finished build looks like this:
 
-![Assembled hot chamber](img/assembled_overview.jpg)
+![Assembled hot chamber](img/assembled_overview_2.jpg)
+![Assembled hot chamber, second view](img/assembled_overview.jpg)
 
 ## 1. Print the parts
 
