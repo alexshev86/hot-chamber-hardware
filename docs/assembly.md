@@ -19,8 +19,13 @@ Adventurer 5X (AD5X) on Kiln OS.
 
 A finished build looks like this:
 
-![Assembled hot chamber](img/assembled_overview_2.jpg)
-![Assembled hot chamber, second view](img/assembled_overview.jpg)
+![Assembled hot chamber](img/assembled_overview.jpg)
+![Assembled hot chamber, second view](img/assembled_overview_2.jpg)
+
+Inside the chamber:
+
+![Inside view 1](img/inside_view_1.jpg)
+![Inside view 2](img/inside_view_2.jpg)
 
 ## 1. Print the parts
 
@@ -29,13 +34,18 @@ A finished build looks like this:
 3. Use an engineering filament (ABS/ASA/PC) for parts close to the heater
    element. PLA will soften in a heated chamber.
 4. Check the printed parts fit together before installing anything.
+5. Fit the threaded **heat inserts** into the printed case where the screws go
+   ([photo 1](img/heat_insert_case_1.jpg), [photo 2](img/heat_insert_case_2.png)),
+   so the printed parts can be fastened and re-opened without stripping the
+   plastic.
 
 ## 2. Mount the heater element
 
 1. The heater is a **PTC heating element, 24 V, 70 W**
    ([photo](img/heater_ptc_24v_70w.png)).
 2. Fit the heater element into `Heater_part1` and secure it with
-   `Heater_part2`.
+   `Heater_part2`. See the mounted heater:
+   [heater view](img/heater_view.jpg).
 3. Route the element's power leads away from moving parts and sharp edges.
 4. Do not connect power yet.
 
@@ -48,6 +58,8 @@ A finished build looks like this:
 2. Mount the **ATC Semitec 104GT-2 (104NT-4-R025H42G) thermistor in a sleeve,
    or an equivalent NTC 3950** ([photo](img/ntc_104gt2_sleeve.png)) so it
    measures the **heater element's own temperature**. The cooling fan uses it.
+   See the heater with the thermistor fitted:
+   [photo](img/heater_thermistor.jpg).
 3. Keep the PT1000 away from the element itself, so it reads the chamber air,
    not the heater.
 

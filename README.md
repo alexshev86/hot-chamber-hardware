@@ -3,6 +3,25 @@
 Hardware and mechanical files for the **hot-chamber** project: an actively
 heated chamber for the Flashforge Adventurer 5X (AD5X) running Kiln OS.
 
+## ⚠️ Important: power budget
+
+The AD5X has a **150 W power supply**. Never run the **chamber heater and the
+nozzle heater at the same time from cold** — the combined inrush trips the PSU
+(overpower / undervoltage shutdown). Holding a temperature needs far less power
+than the initial warm-up, so warm the chamber first, then print, then re-enable
+the chamber:
+
+1. Turn the chamber heater on and set the chamber temperature you want.
+2. Wait until the chamber reaches that temperature.
+3. Turn the chamber heater **off**.
+4. Start the print job.
+5. Wait for the start G-code to finish (the nozzle has reached its printing
+   temperature).
+6. Turn the chamber heater back on at your target temperature.
+
+Once warm, the chamber only needs a fraction of the power to **hold** its
+temperature, so it can run together with the nozzle heater during printing.
+
 This repository holds everything that is **not** needed on the printer:
 
 - **`3d models/`** — printable and CAD parts (see below).

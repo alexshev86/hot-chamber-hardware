@@ -24,7 +24,8 @@ See [`3d models/`](3d%20models/) for the STL and SolidWorks files.
 | 1 | Heater mount part 1 | `3d models/stl/Heater_part1_AD5X.STL` |
 | 2 | Heater mount part 2 | `3d models/stl/Heater_part2_AD5X.STL` |
 | 3 | PT1000 sensor holder | `3d models/stl/PT1000_AD5X.STL` |
-| 4 | Fasteners (screws, inserts) | Local supply |
+| 4 | Threaded heat inserts for the printed case | Local supply. See [`docs/img/heat_insert_case_1.jpg`](docs/img/heat_insert_case_1.jpg) and [`docs/img/heat_insert_case_2.png`](docs/img/heat_insert_case_2.png) |
+| 5 | Fasteners (screws) | Local supply |
 
 > Print in a material that withstands the chamber temperature. The chamber
 > target is well under 80 °C (see the plugin's `[heater_generic chamber]`
